@@ -59,7 +59,7 @@ public class MotorTest extends LinearOpMode {
 
     /* Declare OpMode members. */
     private DcMotor         leftDrive   = null;
-    // private DcMotor         rightDrive  = null;
+    private DcMotor         rightDrive  = null;
 
     private ElapsedTime     runtime = new ElapsedTime();
 
@@ -72,7 +72,7 @@ public class MotorTest extends LinearOpMode {
 
         // Initialize the drive system variables.
         leftDrive  = hardwareMap.get(DcMotor.class, "motor");
-       // rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
+       rightDrive = hardwareMap.get(DcMotor.class, "motor1");
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -96,11 +96,14 @@ public class MotorTest extends LinearOpMode {
         while (opModeIsActive() && (runtime.seconds() < 30000.0)) {
             telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
             telemetry.update();
-        }
 
-        // Step 2:  Spin right for 1.3 seconds
-        leftDrive.setPower(TURN_SPEED);
-        //rightDrive.setPower(-TURN_SPEED);
+            double axial = gamepad1.left_stick_y/2.;
+            // Step 2:  Spin right for 1.3 seconds
+            leftDrive.setPower(axial);
+
+
+            rightDrive.setPower(axial);
+        }
         runtime.reset();
         while (opModeIsActive() && (runtime.seconds() < 1.3)) {
             telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
@@ -110,7 +113,7 @@ public class MotorTest extends LinearOpMode {
 
 
         // Step 4:  Stop
-        leftDrive.setPower(0);
+        //leftDrive.setPower(0);
         //rightDrive.setPower(0);
 
         telemetry.addData("Path", "Complete");
