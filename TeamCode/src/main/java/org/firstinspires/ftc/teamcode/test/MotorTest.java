@@ -94,10 +94,11 @@ public class MotorTest extends LinearOpMode {
        // rightDrive.setPower(FORWARD_SPEED);
         runtime.reset();
         while (opModeIsActive() && (runtime.seconds() < 30000.0)) {
-            telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
+            double axial = gamepad1.left_stick_y/2.;
+            telemetry.addData("Power", "Shooter 1: %4.1f S Elapsed", axial);
             telemetry.update();
 
-            double axial = gamepad1.left_stick_y/2.;
+
             // Step 2:  Spin right for 1.3 seconds
             leftDrive.setPower(axial);
 
