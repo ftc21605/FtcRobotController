@@ -14,7 +14,8 @@ public class DriveIntake extends LinearOpMode {
     Intake intake = new Intake(this);
     // Declare OpMode members for each of the 4 motors.
     private final ElapsedTime runtime = new ElapsedTime();
-
+    double intakepower = 0.;
+    boolean spitout = false;
     @Override
     public void runOpMode() {
 
@@ -36,33 +37,49 @@ public class DriveIntake extends LinearOpMode {
 	    telemetry.addData("lateral:", "%5.2f", lateral);
 	    telemetry.addData("yaw:", "%5.2f", yaw);
             drive.driveRobot(axial, lateral, yaw);
-	    double intakepower = -gamepad1.left_trigger; // makes it spin for intaking
-	    intake.spin(intakepower);
+	    if (gamepad1.left_trigger > 0)
+		{
+		    spitout = true;
+		    intakepower = gamepad1.left_trigger;
+		}
+	    else
+		{
+		    if (spitout)
+			{
+			    intakepower = 0;
+			    spitout = false;
+			}
+		}
+	    //double intakepower = -gamepad1.left_trigger; // makes it spin for intaking
 	    if (gamepad1.a)
 		{
-		    telemetry.addData("left front", "%10d", drive.getLeftFrontDrive().getCurrentPosition());
-		    drive.getLeftFrontDrive().setPower(0.5);
+		    intakepower = -0.4;
+		  //   telemetry.addData("left front", "%10d", drive.getLeftFrontDrive().getCurrentPosition());
+		//     drive.getLeftFrontDrive().setPower(0.5);
 		}
 	    if (gamepad1.b)
 		{
-		    drive.getLeftBackDrive().setPower(0.5);
-		    telemetry.addData("left back", "%10d", drive.getLeftBackDrive().getCurrentPosition());
+		    intakepower = -0.3;
+		    //    drive.getLeftBackDrive().setPower(0.5);
+		    //telemetry.addData("left back", "%10d", drive.getLeftBackDrive().getCurrentPosition());
 		}
 	    if (gamepad1.x)
 		{
-		    telemetry.addData("right front", "%10d", drive.getRightFrontDrive().getCurrentPosition());
-		    drive.getRightFrontDrive().setPower(0.5);
+		    intakepower = -0.5;
+		    //		    telemetry.addData("right front", "%10d", drive.getRightFrontDrive().getCurrentPosition());
+		    //drive.getRightFrontDrive().setPower(0.5);
 		}
 	    if (gamepad1.y)
 		{
-		    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
-		    drive.getRightBackDrive().setPower(0.5);
+		    intakepower = 0.;
+		    //		    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
+		    //drive.getRightBackDrive().setPower(0.5);
 		}
-	    if (gamepad1.y)
-		{
-		    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
-		    drive.getRightBackDrive().setPower(0.5);
-		}
+	    //	    if (gamepad1.y)
+	    //	{
+	    //	    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
+	    //	    drive.getRightBackDrive().setPower(0.5);
+	    //	}
 	    if (gamepad1.left_bumper)
 		{
 		    drive.left_turn_angle(90.);
@@ -71,9 +88,11 @@ public class DriveIntake extends LinearOpMode {
 		{
 		    drive.right_turn_angle(90.);
 		}
+	    intake.spin(intakepower);
 	    telemetry.addData(">", "Press left bumper for 90deg left turn");
 	    telemetry.addData(">", "Press right bumper for 90deg right turn");
 	    telemetry.addData(">", "Press left trigger for intake");
+	    telemetry.addData("Intake Power", "%4.1f", intakepower);
 	    telemetry.addData("left ticks", "%10d", drive.getCurrentLeftFrontPosition());
 	    telemetry.update();
         }
