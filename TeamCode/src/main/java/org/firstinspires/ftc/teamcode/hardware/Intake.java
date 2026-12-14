@@ -26,7 +26,7 @@ public class Intake {
         // Define and Initialize Motors (note: need to use reference to actual OpMode).
         Intake = myOpMode.hardwareMap.get(DcMotor.class, "intake");
 
-        Intake.setDirection(DcMotor.Direction.FORWARD);
+        Intake.setDirection(DcMotor.Direction.REVERSE);
         Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         myOpMode.telemetry.addData(">", "Intake Initialized");
     }

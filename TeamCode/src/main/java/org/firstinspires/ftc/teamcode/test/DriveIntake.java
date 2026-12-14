@@ -41,14 +41,14 @@ public class DriveIntake extends LinearOpMode {
 	    telemetry.addData("lateral:", "%5.2f", lateral);
 	    telemetry.addData("yaw:", "%5.2f", yaw);
             drive.driveRobot(axial, lateral, yaw);
-	    if (gamepad1.right_trigger > 0)
+	    if (gamepad2.right_trigger > 0)
 		{
 		    shooterpower = 0;
 		}
-	    if (gamepad1.left_trigger > 0)
+	    if (gamepad2.left_trigger > 0)
 		{
 		    spitout = true;
-		    intakepower = gamepad1.left_trigger;
+		    intakepower = gamepad2.left_trigger;
 		}
 	    else
 		{
@@ -58,46 +58,46 @@ public class DriveIntake extends LinearOpMode {
 			    spitout = false;
 			}
 		}
-	    //double intakepower = -gamepad1.left_trigger; // makes it spin for intaking
-	    if (gamepad1.a)
+	    //double intakepower = -gamepad2.left_trigger; // makes it spin for intaking
+	    if (gamepad2.a)
 		{
 		    //  intakepower = -0.4;
-		    shooterpower = 0.7;
+		    shooterpower = 0.9;
 		  //   telemetry.addData("left front", "%10d", drive.getLeftFrontDrive().getCurrentPosition());
 		//     drive.getLeftFrontDrive().setPower(0.5);
 		}
-	    if (gamepad1.b)
+	    if (gamepad2.b)
 		{
 		    //		    intakepower = -0.3;
 		    shooterpower = 0.8;
 		    //    drive.getLeftBackDrive().setPower(0.5);
 		    //telemetry.addData("left back", "%10d", drive.getLeftBackDrive().getCurrentPosition());
 		}
-	    if (gamepad1.x)
+	    if (gamepad2.x)
 		{
 		    //		    intakepower = -0.5;
-		    shooterpower = 0.6;
+		    shooterpower = 0.7;
 		    //		    telemetry.addData("right front", "%10d", drive.getRightFrontDrive().getCurrentPosition());
 		    //drive.getRightFrontDrive().setPower(0.5);
 		}
-	    if (gamepad1.y)
+	    if (gamepad2.y)
 		{
 		    intakepower = 0.;
 		    //		    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
 		    //drive.getRightBackDrive().setPower(0.5);
 		}
-	    //	    if (gamepad1.y)
+	    //	    if (gamepad2.y)
 	    //	{
 	    //	    telemetry.addData("right back", "%10d", drive.getRightBackDrive().getCurrentPosition());
 	    //	    drive.getRightBackDrive().setPower(0.5);
 	    //	}
-	    if (gamepad1.left_bumper)
+	    if (gamepad2.left_bumper)
 		{
-		    drive.left_turn_angle(90.);
+		    intakepower = 0.4;//drive.left_turn_angle(90.);
 		}
-	    if (gamepad1.right_bumper)
+	    if (gamepad2.right_bumper)
 		{
-		    drive.right_turn_angle(90.);
+		    //drive.right_turn_angle(90.);
 		}
 	    intake.spin(intakepower);
 	    shooter.spin(shooterpower);

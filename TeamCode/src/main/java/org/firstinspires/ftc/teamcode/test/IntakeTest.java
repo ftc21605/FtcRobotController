@@ -23,7 +23,7 @@ public class IntakeTest extends LinearOpMode {
 
         // Scan servo till stop pressed.
         while (opModeIsActive()) {
-            double power = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
+            double power = gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             intake.spin(power);
             telemetry.addData("Intake power", "%5.2f", power);
             telemetry.update();
